@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jhon Neider González Ospina — CV</title>
+<!--
+  CV editable. Todo el contenido está en el <body>, sección por sección.
+  Para cambiar colores: variables en :root (línea ~20).
+  Para guardar como PDF: botón "Guardar PDF" o Ctrl+P → Guardar como PDF → A4, márgenes "Predeterminado".
+  Tipografía del sistema y ligaduras desactivadas a propósito: así el texto se copia
+  limpio y los ATS (y los parsers de las bolsas de empleo) leen las palabras completas.
+-->
+<style>
+  :root {
+    --accent: #c2410c;
+    --accent-soft: #fef3ec;
+    --ink: #14161a;
+    --ink-soft: #3f4653;
+    --muted: #6b7280;
+    --line: #e5e7eb;
+    --bg: #f1f2f4;
+    --paper: #ffffff;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-variant-ligatures: none;
+    font-feature-settings: "liga" 0, "clig" 0, "dlig" 0;
+  }
+
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  body {
+    font-family: "Segoe UI", "Helvetica Neue", Arial, "Liberation Sans", sans-serif;
+    font-size: 10.5px;
+    line-height: 1.48;
+    color: var(--ink);
+    background: var(--bg);
+    padding: 24px 16px 40px;
+  }
+
+  .sheet {
+    width: 210mm;
+    max-width: 100%;
+    margin: 0 auto;
+    background: var(--paper);
+    padding: 13mm 14mm 15mm;
+    box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 12px 32px rgba(0,0,0,.10);
+  }
+
+  /* ── Botón para imprimir / guardar PDF (no sale en el PDF) ── */
+  .toolbar {
+    position: fixed;
+    top: 18px;
+    right: 18px;
+    z-index: 10;
+  }
+  .toolbar button {
+    font: 600 12px/1 "Segoe UI", Arial, sans-serif;
+    color: #fff;
+    background: var(--accent);
+    border: 0;
+    border-radius: 8px;
+    padding: 11px 16px;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(194,65,12,.35);
+  }
+  .toolbar button:hover { background: #9a330a; }
+
+  /* ── Cabecera ── */
+  header {
+    border-bottom: 2px solid var(--accent);
+    padding-bottom: 9px;
+    margin-bottom: 12px;
+  }
+  h1 {
+    font-size: 25px;
+    line-height: 1.1;
+    letter-spacing: -.02em;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .headline {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: normal;
+    color: var(--accent);
+    margin-top: 5px;
+  }
+  .contact {
+    margin-top: 7px;
+    font-size: 9.8px;
+    color: var(--ink-soft);
+    line-height: 1.6;
+  }
+  .contact a { color: var(--ink-soft); text-decoration: none; }
+  .contact a:hover { color: var(--accent); }
+  .contact .sep { color: #c3c7cf; padding: 0 4px; }
+
+  /* ── Secciones ── */
+  section { margin-top: 13px; }
+  h2 {
+    font-size: 9.8px;
+    text-transform: uppercase;
+    letter-spacing: normal;
+    color: var(--accent);
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 3px;
+    margin-bottom: 8px;
+    font-weight: 700;
+  }
+
+  .summary { color: var(--ink-soft); text-align: justify; }
+
+  /* ── Experiencia ── */
+  .job { margin-bottom: 10px; }
+  .job:last-child { margin-bottom: 0; }
+  .job-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+  }
+  .job-company { font-size: 11.5px; font-weight: 700; color: var(--ink); }
+  .job-date { font-size: 9.4px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .job-role { font-size: 10.4px; font-weight: 600; color: var(--accent); margin-top: 1px; }
+  .stack {
+    font-size: 9.2px;
+    color: var(--muted);
+    margin-top: 3px;
+    margin-bottom: 4px;
+    line-height: 1.45;
+  }
+  ul { list-style: none; }
+  ul li {
+    position: relative;
+    padding-left: 11px;
+    margin-bottom: 2.5px;
+    color: var(--ink-soft);
+  }
+  ul li::before {
+    content: "";
+    position: absolute;
+    left: 1px;
+    top: .52em;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--accent);
+    opacity: .75;
+  }
+  ul li strong { color: var(--ink); font-weight: 600; }
+
+  /* ── Proyectos ── */
+  .project { margin-bottom: 7px; }
+  .project:last-child { margin-bottom: 0; }
+  .project-title { font-size: 10.6px; font-weight: 700; color: var(--ink); }
+  .project-tech { font-size: 9.2px; color: var(--accent); font-weight: 600; }
+  .project p { color: var(--ink-soft); margin-top: 1px; }
+  .project .link { color: var(--muted); font-size: 9.2px; word-break: break-word; }
+
+  /* ── Educación y competencias ── */
+  .edu-list li { margin-bottom: 2.5px; }
+  .skills p { margin-bottom: 3.5px; color: var(--ink-soft); }
+  .skills .label { color: var(--ink); font-weight: 700; }
+  .langs { display: flex; gap: 28px; color: var(--ink-soft); }
+  .langs .label { color: var(--ink); font-weight: 700; }
+
+  /* ── Impresión ── */
+  @page { size: A4; margin: 11mm 13mm; }
+  @media print {
+    body { background: #fff; padding: 0; font-size: 10px; }
+    .sheet { width: auto; max-width: none; margin: 0; padding: 0; box-shadow: none; }
+    .toolbar { display: none !important; }
+    section { margin-top: 11px; }
+    h2 { break-after: avoid; break-inside: avoid; }
+    .job { break-inside: avoid; }
+    .project { break-inside: avoid; }
+    a { color: inherit; }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <button onclick="window.print()">Guardar PDF</button>
+</div>
+
+<div class="sheet">
+
+  <!-- ══════════ CABECERA ══════════ -->
+  <header>
+    <h1>Jhon Neider González Ospina</h1>
+    <div class="headline">Desarrollador Full-Stack &amp; AI Engineer</div>
+    <div class="contact">
+      Medellín, Antioquia, Colombia
+      <span class="sep">·</span> <a href="tel:+573004435894">+57 300 443 5894</a>
+      <span class="sep">·</span> <a href="mailto:jhonneider1234567@gmail.com">jhonneider1234567@gmail.com</a>
+      <br>
+      <a href="https://linkedin.com/in/jhon-gonzalez-3415b2263">linkedin.com/in/jhon-gonzalez-3415b2263</a>
+      <span class="sep">·</span> <a href="https://portafolio-iota-mocha-39.vercel.app">portafolio-iota-mocha-39.vercel.app</a>
+      <span class="sep">·</span> <a href="https://github.com/jhongo22">github.com/jhongo22</a>
+      <br>
+      Disponibilidad inmediata (1–2 semanas) <span class="sep">·</span> Remoto (cualquier país) o híbrido en Medellín
+    </div>
+  </header>
+
+  <!-- ══════════ PERFIL ══════════ -->
+  <section>
+    <h2>Perfil</h2>
+    <p class="summary">
+      Desarrollador Full-Stack &amp; AI Engineer con 2+ años construyendo agentes de IA y
+      automatizaciones en producción: 12+ agentes desplegados y más de 1.000 conversaciones
+      atendidas. Construye de punta a punta —Angular/Next.js, Laravel/Node, Python,
+      PostgreSQL— e integra LLMs, RAG y modelos estadísticos en R dentro de productos reales.
+      En su rol actual desarrolla 10 módulos sobre 5 marcos de riesgo regulatorio (SGIR, SARC,
+      SARO, SARLAFT y SARL).
+    </p>
+  </section>
+
+  <!-- ══════════ EXPERIENCIA ══════════ -->
+  <section>
+    <h2>Experiencia laboral</h2>
+
+    <div class="job">
+      <div class="job-head">
+        <span class="job-company">Garantías Comunitarias</span>
+        <span class="job-date">Marzo 2026 – Actualidad</span>
+      </div>
+      <div class="job-role">Desarrollador de Software Full-Stack &amp; IA · Medellín, Colombia</div>
+      <div class="stack">Angular · Laravel (PHP) · R · PostgreSQL/MySQL · JWT · n8n · WordPress · Git/GitHub</div>
+      <ul>
+        <li>Desarrolló <strong>10 módulos</strong> de una plataforma de gestión de riesgos sobre <strong>5 marcos regulatorios</strong> (SGIR, SARC, SARO, SARLAFT y SARL): matrices, dashboards, métricas y reportes en tiempo real.</li>
+        <li>Integró modelos estadísticos en R dentro del backend Laravel para calcular riesgo de liquidez y crédito (<strong>IRL y brechas de liquidez</strong>) y alimentar reportes exportables en Excel, PDF y CSV.</li>
+        <li>Diseñó e integró un ecosistema de <strong>agentes de IA especializados por marco de riesgo</strong> que automatiza la generación de reportes, el análisis de datos y la asistencia interactiva al usuario.</li>
+        <li>Implementó la carga de archivos masivos CSV/Excel con validación, transformación, limpieza y manejo de errores para volúmenes grandes.</li>
+        <li>Desarrolla el frontend en Angular y el backend en Laravel con APIs autenticadas por JWT, trabajando con ramas, pull requests y <strong>code review</strong>.</li>
+        <li>Mantiene el portal web corporativo en WordPress y el control de versiones en Git/GitHub.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-head">
+        <span class="job-company">Telocalizo</span>
+        <span class="job-date">Junio 2025 – Marzo 2026</span>
+      </div>
+      <div class="job-role">Desarrollador de Software &amp; Automatización con IA · Colombia</div>
+      <div class="stack">Python · Node.js · Next.js · n8n · OpenAI (GPT-4o, Vision, Whisper, Embeddings) · Redis · PostgreSQL (pgvector) · Qdrant · Chatwoot · Shopify · Wompi/Bold · Linux VPS</div>
+      <ul>
+        <li>Desplegó <strong>12+ agentes de IA</strong> en <strong>4 proyectos de cliente</strong> —dos de salud, uno de turismo y uno de rastreo GPS, con 3 agentes por proyecto— que atendieron <strong>más de 1.000 conversaciones</strong> (~200 al mes) por WhatsApp, Instagram, Telegram y web.</li>
+        <li>Construyó un <strong>sistema RAG por cliente</strong> sobre PostgreSQL (Supabase pgvector) y, en algunos casos, Qdrant: documentos sincronizados desde Google Drive, chunking con resumen contextual y metadata para trazabilidad de la fuente (bases de 5 a 30 documentos).</li>
+        <li>Diseñó agentes multimodales que reciben audio, validan comprobantes de pago con visión artificial y consultan disponibilidad en SQL en tiempo real, con memoria de conversación en Redis.</li>
+        <li>Automatizó un <strong>e-commerce en Shopify</strong> con pagos Wompi y Bold y un flujo de contraentrega por estados: el agente valida producto, valor y destino; si los datos son correctos envía el pedido a bodega, si están mal los corrige, y si el cliente no responde escala a confirmación por correo y archiva el pedido. <strong>Reemplazó la validación manual que hacía un operador.</strong></li>
+        <li>Construyó un motor de prospección B2B (Firecrawl + Apify + LLM) que cualifica leads por scoring y contacta hasta 50 al día por Instagram y correo durante 7 días.</li>
+        <li>Administró servidores VPS Linux y backups automáticos de n8n.</li>
+        <li>Optimizó el SEO técnico y <strong>GEO</strong> de los sitios de clientes con auditorías de Lighthouse vía MCP (PageSpeed y Search Console), llevando rendimiento y posicionamiento a su máximo.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-head">
+        <span class="job-company">Clínica Antioquia</span>
+        <span class="job-date">2024 – 2025</span>
+      </div>
+      <div class="job-role">Practicante de Sistemas y Desarrollo · Medellín, Colombia</div>
+      <div class="stack">OAuth2 · JWT · SSO · Desarrollo web a medida · Infraestructura TI</div>
+      <ul>
+        <li>Implementó un <strong>Single Sign-On con OAuth2 y JWT</strong> que unificó <strong>7 aplicaciones internas para 60+ usuarios</strong>, centralizando el acceso y eliminando el manejo de credenciales separadas.</li>
+        <li>Desarrolló aplicaciones web a medida según los requerimientos operativos del área de sistemas.</li>
+        <li>Administró usuarios, permisos, licencias y soporte técnico nivel 1, colaborando con el equipo de TI en infraestructura y resolución de incidentes.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-head">
+        <span class="job-company">Freelance — Proyectos independientes</span>
+        <span class="job-date">2024 – 2025</span>
+      </div>
+      <div class="job-role">Desarrollador Full-Stack &amp; IA</div>
+      <div class="stack">Next.js · TypeScript · Node.js · Laravel · Supabase · MySQL · Tailwind CSS · shadcn/ui · REST APIs · Playwright</div>
+      <ul>
+        <li>Desarrolló y desplegó aplicaciones web full-stack, tiendas e-commerce y sitios corporativos con Next.js, TypeScript, Laravel y Supabase.</li>
+        <li>Configuró dominios, DNS, despliegue y optimización de rendimiento (Core Web Vitals) y posicionamiento orgánico (SEO).</li>
+        <li>Integró analítica y observabilidad de usuario (Google Analytics 4, Google Tag Manager, Search Console, Microsoft Clarity).</li>
+        <li>Automatizó pruebas E2E con <strong>Playwright ejecutadas por un agente de IA vía MCP</strong>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ══════════ PROYECTOS ══════════ -->
+  <section>
+    <h2>Proyectos destacados</h2>
+
+    <div class="project">
+      <span class="project-title">Panel de control y observabilidad de agentes IA</span>
+      <div class="project-tech">Next.js · TypeScript · n8n Webhooks · Chart.js</div>
+      <p>Monitoreaba <strong>6 agentes en producción</strong>: conversaciones, latencia, escaladas y análisis de sentimiento, con edición de system prompts, tono y plantillas desde la interfaz.</p>
+    </div>
+
+    <div class="project">
+      <span class="project-title">Ecosistema IA omnicanal para medicina regenerativa</span>
+      <div class="project-tech">OpenAI · ElevenLabs · Redis · n8n · Chatwoot · WhatsApp API</div>
+      <p>Agente de voz y texto 24/7 que procesa audio, texto y comprobantes, resume memoria en Redis, extrae datos de leads al CRM y ejecuta seguimiento comercial. <span class="link">En producción: vivefelizsindolor.com</span></p>
+    </div>
+
+    <div class="project">
+      <span class="project-title">Sistema RAG empresarial con sincronización cloud</span>
+      <div class="project-tech">OpenAI Embeddings · pgvector · Qdrant · n8n · Google Drive API</div>
+      <p>Pipeline que monitorea carpetas de Drive, fragmenta documentos con resumen contextual por chunk, asigna metadata de trazabilidad e indexa vectores para consulta del agente.</p>
+    </div>
+
+    <div class="project">
+      <span class="project-title">Motor de prospección B2B con IA</span>
+      <div class="project-tech">Firecrawl · Apify · OpenAI · n8n · Google Sheets</div>
+      <p>Extrae y analiza sitios de empresas, cualifica prospectos con LLM y genera secuencias de contacto personalizadas multicanal (Instagram y email) durante 7 días.</p>
+    </div>
+
+    <div class="project">
+      <span class="project-title">Agente de pedidos con human-in-the-loop en Telegram</span>
+      <div class="project-tech">WhatsApp API · OpenAI Vision · PostgreSQL · Telegram API · n8n</div>
+      <p>Procesa pedidos por voz e interpreta comprobantes; el personal acepta o rechaza desde Telegram con botones y el cliente recibe la confirmación y el link de pago automáticamente.</p>
+    </div>
+
+    <div class="project">
+      <span class="project-title">Plataforma de alquiler médico y reservas multi-canal</span>
+      <div class="project-tech">Next.js · TypeScript · Supabase · Airbnb/Booking/VRBO</div>
+      <p>Calendario interactivo de disponibilidad en tiempo real y sincronización con portales turísticos para evitar sobreventa. <span class="link">En producción: alquilerdeecografos.com</span></p>
+    </div>
+
+    <div class="project">
+      <span class="project-title">+8 sitios en producción con SEO técnico y GEO</span>
+      <div class="project-tech">turismo · gastronomía · salud · GPS</div>
+      <p class="link">lajuanacerrotusa.com · hotcheese.com.co · telocalizo.mx</p>
+    </div>
+  </section>
+
+  <!-- ══════════ EDUCACIÓN ══════════ -->
+  <section>
+    <h2>Educación y formación</h2>
+    <ul class="edu-list">
+      <li><strong>Técnico en Desarrollo de Software</strong> — Politécnico de Colombia, Medellín, 2023 – 2025.</li>
+      <li><strong>Diplomado en Inteligencia Artificial</strong> — ITELME, Medellín, 2025.</li>
+      <li><strong>Bootcamp en Análisis de Datos</strong> — Talento Tech, Medellín, 2025.</li>
+      <li><strong>Curso Domina la IA con Gemini</strong> — Santander Cursos, 2026.</li>
+      <li><strong>Bachiller Técnico</strong> — Institución Educativa Olaya Herrera.</li>
+    </ul>
+  </section>
+
+  <!-- ══════════ COMPETENCIAS ══════════ -->
+  <section class="skills">
+    <h2>Competencias técnicas</h2>
+    <p><span class="label">IA, LLMs y agentes:</span> OpenAI API (GPT-4o, Vision, Whisper, Embeddings), Anthropic Claude, Google Gemini, ElevenLabs, TTS/STT (Microsoft y otros proveedores), LLMs locales; sistemas RAG, sistemas multi-agente, function calling / tool use, structured outputs, prompt engineering, MCP.</p>
+    <p><span class="label">Orquestación:</span> n8n (webhooks, sub-workflows, cron jobs), LangGraph, LangChain, Flowise, Power Automate.</p>
+    <p><span class="label">Bases vectoriales y búsqueda:</span> PostgreSQL (pgvector), Supabase Vector, Qdrant, Redis; semantic chunking, metadata e indexación, Firecrawl, Apify.</p>
+    <p><span class="label">Backend y datos:</span> PHP (Laravel), Node.js, Python (automatizaciones y scripts), REST APIs, webhooks, JWT, OAuth2, SSO; PostgreSQL, MySQL, SQL Server, Supabase; integración de modelos estadísticos en R; Docker, administración de servidores Linux VPS, Git/GitHub (ramas, pull requests y code review).</p>
+    <p><span class="label">Frontend:</span> TypeScript, JavaScript (ES6+), Next.js, React, Angular, Vue.js, Tailwind CSS, shadcn/ui, HTML5, CSS3, Bootstrap, Chart.js.</p>
+    <p><span class="label">Integraciones y comercio:</span> WhatsApp Business API, Telegram API, Chatwoot CRM, Shopify, Wompi, Bold, Airbnb/Booking/VRBO APIs, Google Drive/Sheets API, WordPress.</p>
+    <p><span class="label">Calidad y medición:</span> Playwright (pruebas E2E automatizadas vía MCP), Lighthouse/PageSpeed, Google Search Console, GA4, Google Tag Manager, Microsoft Clarity, SEO técnico y GEO.</p>
+    <p><span class="label">Herramientas:</span> Claude Code, Cursor, GitHub Copilot, Postman.</p>
+  </section>
+
+  <!-- ══════════ IDIOMAS ══════════ -->
+  <section>
+    <h2>Idiomas</h2>
+    <div class="langs">
+      <span><span class="label">Español:</span> nativo</span>
+      <span><span class="label">Inglés:</span> A1 — lectura técnica de documentación y código</span>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>
