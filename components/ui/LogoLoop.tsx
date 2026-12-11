@@ -1,23 +1,26 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import './LogoLoop.css';
 
-export type LogoItem =
-  | {
-      node: React.ReactNode;
-      href?: string;
-      title?: string;
-      ariaLabel?: string;
-    }
-  | {
-      src: string;
-      alt?: string;
-      href?: string;
-      title?: string;
-      srcSet?: string;
-      sizes?: string;
-      width?: number;
-      height?: number;
-    };
+export type LogoNodeItem = {
+  node: React.ReactNode;
+  href?: string;
+  title?: string;
+  ariaLabel?: string;
+};
+
+export type LogoImageItem = {
+  src: string;
+  alt?: string;
+  href?: string;
+  title?: string;
+  srcSet?: string;
+  sizes?: string;
+  width?: number;
+  height?: number;
+  invertOnDark?: boolean;
+};
+
+export type LogoItem = LogoNodeItem | LogoImageItem;
 
 export interface LogoLoopProps {
   logos: LogoItem[];
@@ -46,38 +49,42 @@ const ANIMATION_CONFIG = {
 const toCssLength = (value?: number | string): string | undefined =>
   typeof value === 'number' ? `${value}px` : (value ?? undefined);
 
+const isNodeLogo = (item: LogoItem): item is LogoNodeItem => 'node' in item;
+
 const useResizeObserver = (
   callback: () => void,
-  elements: Array<React.RefObject<Element | null>>,
-  dependencies: React.DependencyList
+  containerRef: React.RefObject<HTMLDivElement | null>,
+  seqRef: React.RefObject<HTMLUListElement | null>,
+  depsKey: string
 ) => {
   useEffect(() => {
     if (!window.ResizeObserver) {
-      const handleResize = () => callback();
-      window.addEventListener('resize', handleResize);
+      window.addEventListener('resize', callback);
       callback();
-      return () => window.removeEventListener('resize', handleResize);
+      return () => window.removeEventListener('resize', callback);
     }
 
-    const observers = elements.map(ref => {
-      if (!ref.current) return null;
-      const observer = new ResizeObserver(callback);
-      observer.observe(ref.current);
-      return observer;
-    });
+    const observers: ResizeObserver[] = [];
+    for (const ref of [containerRef, seqRef]) {
+      if (ref.current) {
+        const observer = new ResizeObserver(callback);
+        observer.observe(ref.current);
+        observers.push(observer);
+      }
+    }
 
     callback();
 
     return () => {
-      observers.forEach(observer => observer?.disconnect());
+      observers.forEach(observer => observer.disconnect());
     };
-  }, dependencies);
+  }, [callback, containerRef, seqRef, depsKey]);
 };
 
 const useImageLoader = (
   seqRef: React.RefObject<HTMLUListElement | null>,
   onLoad: () => void,
-  dependencies: React.DependencyList
+  depsKey: string
 ) => {
   useEffect(() => {
     const images = seqRef.current?.querySelectorAll('img') ?? [];
@@ -111,7 +118,7 @@ const useImageLoader = (
         img.removeEventListener('error', handleImageLoad);
       });
     };
-  }, dependencies);
+  }, [seqRef, onLoad, depsKey]);
 };
 
 const useAnimationLoop = (
@@ -131,6 +138,12 @@ const useAnimationLoop = (
   useEffect(() => {
     const track = trackRef.current;
     if (!track) return;
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) {
+      track.style.transform = 'translate3d(0, 0, 0)';
+      return;
+    }
 
     const seqSize = isVertical ? seqHeight : seqWidth;
 
@@ -178,7 +191,7 @@ const useAnimationLoop = (
       }
       lastTimestampRef.current = null;
     };
-  }, [targetVelocity, seqWidth, seqHeight, isHovered, hoverSpeed, isVertical]);
+  }, [trackRef, targetVelocity, seqWidth, seqHeight, isHovered, hoverSpeed, isVertical]);
 };
 
 export const LogoLoop = React.memo<LogoLoopProps>(
@@ -219,12 +232,9 @@ export const LogoLoop = React.memo<LogoLoopProps>(
 
     const targetVelocity = useMemo(() => {
       const magnitude = Math.abs(speed);
-      let directionMultiplier: number;
-      if (isVertical) {
-        directionMultiplier = direction === 'up' ? 1 : -1;
-      } else {
-        directionMultiplier = direction === 'left' ? 1 : -1;
-      }
+      const directionMultiplier = isVertical
+        ? (direction === 'up' ? 1 : -1)
+        : (direction === 'left' ? 1 : -1);
       const speedMultiplier = speed < 0 ? -1 : 1;
       return magnitude * directionMultiplier * speedMultiplier;
     }, [speed, direction, isVertical]);
@@ -254,10 +264,10 @@ export const LogoLoop = React.memo<LogoLoopProps>(
       }
     }, [isVertical]);
 
-    useResizeObserver(updateDimensions, [containerRef, seqRef], [logos, gap, logoHeight, isVertical]);
+    const depsKey = `${logos.length}-${gap}-${logoHeight}-${isVertical}`;
 
-    useImageLoader(seqRef, updateDimensions, [logos, gap, logoHeight, isVertical]);
-
+    useResizeObserver(updateDimensions, containerRef, seqRef, depsKey);
+    useImageLoader(seqRef, updateDimensions, depsKey);
     useAnimationLoop(trackRef, targetVelocity, seqWidth, seqHeight, isHovered, effectiveHoverSpeed, isVertical);
 
     const cssVariables = useMemo(
@@ -300,32 +310,37 @@ export const LogoLoop = React.memo<LogoLoopProps>(
             </li>
           );
         }
-        const isNodeItem = 'node' in item;
-        const content = isNodeItem ? (
+
+        const content = isNodeLogo(item) ? (
           <span className="logoloop__node" aria-hidden={!!item.href && !item.ariaLabel}>
-            {(item as any).node}
+            {item.node}
           </span>
         ) : (
+          // External multi-domain brand SVGs/PNGs scaled via CSS height
+          // eslint-disable-next-line @next/next/no-img-element
           <img
-            src={(item as any).src}
-            srcSet={(item as any).srcSet}
-            sizes={(item as any).sizes}
-            width={(item as any).width}
-            height={(item as any).height}
-            alt={(item as any).alt ?? ''}
-            title={(item as any).title}
+            src={item.src}
+            srcSet={item.srcSet}
+            sizes={item.sizes}
+            width={item.width}
+            height={item.height}
+            alt={item.alt ?? ''}
+            title={item.title}
+            className={item.invertOnDark ? 'logoloop__img--invert' : undefined}
             loading="lazy"
             decoding="async"
             draggable={false}
           />
         );
-        const itemAriaLabel = isNodeItem
-          ? ((item as any).ariaLabel ?? (item as any).title)
-          : ((item as any).alt ?? (item as any).title);
-        const itemContent = (item as any).href ? (
+
+        const itemAriaLabel = isNodeLogo(item)
+          ? (item.ariaLabel ?? item.title)
+          : (item.alt ?? item.title);
+
+        const itemContent = item.href ? (
           <a
             className="logoloop__link"
-            href={(item as any).href}
+            href={item.href}
             aria-label={itemAriaLabel || 'logo link'}
             target="_blank"
             rel="noreferrer noopener"
@@ -335,6 +350,7 @@ export const LogoLoop = React.memo<LogoLoopProps>(
         ) : (
           content
         );
+
         return (
           <li className="logoloop__item" key={key} role="listitem">
             {itemContent}

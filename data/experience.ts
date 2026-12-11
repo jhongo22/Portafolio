@@ -46,7 +46,7 @@ export const experiences: ExperienceItem[] = [
       "Agentes IA",
       "N8N",
       "WordPress",
-      "Git hub",
+      "GitHub",
     ],
   },
   {
@@ -71,7 +71,7 @@ export const experiences: ExperienceItem[] = [
       "Search Console",
       "Shopify",
       "WordPress",
-      "Git hub",
+      "GitHub",
       "PostgreSQL",
       "N8N",
       "Agentes IA",
@@ -108,7 +108,7 @@ export const experiences: ExperienceItem[] = [
     company: "Clínica Antioquia",
     role: "Practicante de Sistemas",
     period: "2024 - 2025",
-    location: "Itagüi, Colombia",
+    location: "Itagüí, Colombia",
     achievements: [
       "Planeación y desarrollo de aplicaciones web institucionales a la medida de los requerimientos hospitalarios.",
       "Implementación de sistema de Single Sign-On (SSO) unificando múltiples desarrollos dispersos en una plataforma centralizada.",
@@ -149,7 +149,7 @@ export const educationList: EducationItem[] = [
   },
   {
     id: "diplomado-ia",
-    institution: "Politecnico Suramericana",
+    institution: "Politécnico Suramericana",
     title: "Diplomado en Inteligencia Artificial (IA)",
     category: "certificacion",
     description:

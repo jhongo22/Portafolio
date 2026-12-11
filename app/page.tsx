@@ -17,16 +17,18 @@ import TechStack from "@/components/TechStack";
 
 export default function Home() {
   return (
-    <main className="relative bg-black min-h-screen overflow-x-clip">
+    <>
       <Background />
-      <Navbar />
-      <Hero />
-      <TechStack />
-      <Services />
-      <FeaturedWork />
-      <Experience />
-      <ProjectGallery />
-      <Footer />
-    </main>
+      <main className="relative z-10 bg-transparent min-h-screen overflow-x-clip">
+        <Navbar />
+        <Hero />
+        <TechStack />
+        <Services />
+        <FeaturedWork />
+        <Experience />
+        <ProjectGallery />
+        <Footer />
+      </main>
+    </>
   );
 }

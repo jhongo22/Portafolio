@@ -2,11 +2,12 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
   color-scheme: dark;
 }
 
 :root {
-  --background: #000000;
+  --background: #0e0e0e;
   --foreground: #ededed;
 }
 
@@ -21,7 +22,7 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-geist-sans), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* Scrollbar estilizada de alto contraste */

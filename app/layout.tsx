@@ -26,13 +26,13 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "es_CO",
-    url: "https://tudominio.com", // Placeholder, user can update
+    url: "https://jhongo22.github.io",
     siteName: "Jhon Gonzalez Portafolio",
     title: "Jhon Gonzalez | Desarrollador Full Stack & IA",
     description: "Portafolio profesional. Proyectos de desarrollo web moderno y automatización de procesos con IA.",
     images: [
       {
-        url: "/og-image.jpg", // Using a standard naming convention, might need to be created or mapped to avatar
+        url: "/sobre-mi-futuristic-v2.png",
         width: 1200,
         height: 630,
         alt: "Jhon Gonzalez Portafolio",
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Jhon Gonzalez | Portafolio",
     description: "Desarrollo Web & Automatización IA.",
-    images: ["/og-image.jpg"],
+    images: ["/sobre-mi-futuristic-v2.png"],
   },
   robots: {
     index: true,

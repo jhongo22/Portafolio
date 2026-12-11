@@ -1,11 +1,4 @@
 import React from "react";
-import {
-    Code2,
-    Cpu,
-    Globe,
-    Layers,
-    Zap
-} from "lucide-react";
 import ServiceCard from "./ServiceCard";
 import SectionHeader from "./SectionHeader";
 
@@ -41,7 +34,7 @@ const services = [
     {
         title: "Bases de datos & Analítica",
         description: "Diseño, optimización y gestión de bases de datos relacionales y no relacionales preparadas para escalar.",
-        iconName: "Layers",
+        iconName: "Database",
         color: "text-red-500",
         lottiePath: "/SVG/Base de datos.json"
     },
@@ -56,7 +49,7 @@ const services = [
 
 export default function Services() {
     return (
-        <section id="habilidades" className="w-full py-24 relative z-10">
+        <section id="habilidades" className="w-full py-20 md:py-24 relative z-10">
             <div className="container mx-auto px-4 md:px-8 lg:max-w-5xl xl:max-w-6xl 2xl:max-w-7xl">
                 <SectionHeader
                     title="HABILIDADES"
@@ -66,7 +59,7 @@ export default function Services() {
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     {services.map((service, index) => (
                         <ServiceCard
-                            key={index}
+                            key={service.title}
                             title={service.title}
                             description={service.description}
                             iconName={service.iconName}

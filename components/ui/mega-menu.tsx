@@ -47,7 +47,7 @@ const MegaMenu = React.forwardRef<HTMLUListElement, MegaMenuProps>(
                     >
                         <a
                             href={navItem.link || "#"}
-                            className="relative flex cursor-pointer items-center justify-center gap-1 py-2.5 px-6 text-sm font-bold text-zinc-300 transition-colors duration-300 hover:text-white group uppercase tracking-tighter focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 rounded-full"
+                            className="relative flex cursor-pointer items-center justify-center gap-1 py-2.5 px-3.5 lg:px-5 text-sm font-bold text-zinc-300 transition-colors duration-300 hover:text-white group uppercase tracking-tighter focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 rounded-full"
                             onMouseEnter={() => setIsHover(navItem.id)}
                             onMouseLeave={() => setIsHover(null)}
                         >
