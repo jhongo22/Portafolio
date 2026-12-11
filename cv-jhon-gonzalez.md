@@ -18,9 +18,10 @@ Desarrollador Full-Stack & AI Engineer con 2+ años construyendo agentes de IA y
 ## Experiencia laboral
 
 ### Garantías Comunitarias — Medellín, Colombia
+
 **Desarrollador de Software Full-Stack & IA** · Marzo 2026 – Actualidad
 
-*Angular · Laravel (PHP) · R · PostgreSQL/MySQL · JWT · n8n · WordPress · Git/GitHub*
+_Angular · Laravel (PHP) · R · PostgreSQL/MySQL · JWT · n8n · WordPress · Git/GitHub_
 
 - Desarrolló **10 módulos** de una plataforma de gestión de riesgos sobre **5 marcos regulatorios** (SGIR, SARC, SARO, SARLAFT y SARL): matrices, dashboards, métricas y reportes en tiempo real.
 - Integró modelos estadísticos en R dentro del backend Laravel para calcular riesgo de liquidez y crédito (**IRL y brechas de liquidez**) y alimentar reportes exportables en Excel, PDF y CSV.
@@ -30,9 +31,10 @@ Desarrollador Full-Stack & AI Engineer con 2+ años construyendo agentes de IA y
 - Mantiene el portal web corporativo en WordPress y el control de versiones en Git/GitHub.
 
 ### Telocalizo — Colombia
+
 **Desarrollador de Software & Automatización con IA** · Junio 2025 – Marzo 2026
 
-*Python · Node.js · Next.js · n8n · OpenAI (GPT-4o, Vision, Whisper, Embeddings) · Redis · PostgreSQL (pgvector) · Qdrant · Chatwoot · Shopify · Wompi/Bold · Linux VPS*
+_Python · Node.js · Next.js · n8n · OpenAI (GPT-4o, Vision, Whisper, Embeddings) · Redis · PostgreSQL (pgvector) · Qdrant · Chatwoot · Shopify · Wompi/Bold · Linux VPS_
 
 - Desplegó **12+ agentes de IA** en **4 proyectos de cliente** —dos de salud, uno de turismo y uno de rastreo GPS, con 3 agentes por proyecto— que atendieron **más de 1.000 conversaciones** (~200 al mes) por WhatsApp, Instagram, Telegram y web.
 - Construyó un **sistema RAG por cliente** sobre PostgreSQL (Supabase pgvector) y, en algunos casos, Qdrant: documentos sincronizados desde Google Drive, chunking con resumen contextual y metadata para trazabilidad de la fuente (bases de 5 a 30 documentos).
@@ -43,18 +45,20 @@ Desarrollador Full-Stack & AI Engineer con 2+ años construyendo agentes de IA y
 - Optimizó el SEO técnico y **GEO** de los sitios de clientes con auditorías de Lighthouse vía MCP (PageSpeed y Search Console), llevando rendimiento y posicionamiento a su máximo.
 
 ### Clínica Antioquia — Medellín, Colombia
+
 **Practicante de Sistemas y Desarrollo** · 2024 – 2025
 
-*OAuth2 · JWT · SSO · Desarrollo web a medida · Infraestructura TI*
+_OAuth2 · JWT · SSO · Desarrollo web a medida · Infraestructura TI_
 
 - Implementó un **Single Sign-On con OAuth2 y JWT** que unificó **7 aplicaciones internas para 60+ usuarios**, centralizando el acceso y eliminando el manejo de credenciales separadas.
 - Desarrolló aplicaciones web a medida según los requerimientos operativos del área de sistemas.
 - Administró usuarios, permisos, licencias y soporte técnico nivel 1, colaborando con el equipo de TI en infraestructura y resolución de incidentes.
 
 ### Freelance — Proyectos independientes
+
 **Desarrollador Full-Stack & IA** · 2024 – 2025
 
-*Next.js · TypeScript · Node.js · Laravel · Supabase · MySQL · Tailwind CSS · shadcn/ui · REST APIs · Playwright*
+_Next.js · TypeScript · Node.js · Laravel · Supabase · MySQL · Tailwind CSS · shadcn/ui · REST APIs · Playwright_
 
 - Desarrolló y desplegó aplicaciones web full-stack, tiendas e-commerce y sitios corporativos con Next.js, TypeScript, Laravel y Supabase.
 - Configuró dominios, DNS, despliegue y optimización de rendimiento (Core Web Vitals) y posicionamiento orgánico (SEO).
@@ -66,31 +70,31 @@ Desarrollador Full-Stack & AI Engineer con 2+ años construyendo agentes de IA y
 ## Proyectos destacados
 
 **Panel de control y observabilidad de agentes IA**
-*Next.js · TypeScript · n8n Webhooks · Chart.js*
+_Next.js · TypeScript · n8n Webhooks · Chart.js_
 Monitoreaba **6 agentes en producción**: conversaciones, latencia, escaladas y análisis de sentimiento, con edición de system prompts, tono y plantillas desde la interfaz.
 
 **Ecosistema IA omnicanal para medicina regenerativa**
-*OpenAI · ElevenLabs · Redis · n8n · Chatwoot · WhatsApp API*
+_OpenAI · ElevenLabs · Redis · n8n · Chatwoot · WhatsApp API_
 Agente de voz y texto 24/7 que procesa audio, texto y comprobantes, resume memoria en Redis, extrae datos de leads al CRM y ejecuta seguimiento comercial. En producción: vivefelizsindolor.com
 
 **Sistema RAG empresarial con sincronización cloud**
-*OpenAI Embeddings · pgvector · Qdrant · n8n · Google Drive API*
+_OpenAI Embeddings · pgvector · Qdrant · n8n · Google Drive API_
 Pipeline que monitorea carpetas de Drive, fragmenta documentos con resumen contextual por chunk, asigna metadata de trazabilidad e indexa vectores para consulta del agente.
 
 **Motor de prospección B2B con IA**
-*Firecrawl · Apify · OpenAI · n8n · Google Sheets*
+_Firecrawl · Apify · OpenAI · n8n · Google Sheets_
 Extrae y analiza sitios de empresas, cualifica prospectos con LLM y genera secuencias de contacto personalizadas multicanal (Instagram y email) durante 7 días.
 
 **Agente de pedidos con human-in-the-loop en Telegram**
-*WhatsApp API · OpenAI Vision · PostgreSQL · Telegram API · n8n*
+_WhatsApp API · OpenAI Vision · PostgreSQL · Telegram API · n8n_
 Procesa pedidos por voz e interpreta comprobantes; el personal acepta o rechaza desde Telegram con botones y el cliente recibe la confirmación y el link de pago automáticamente.
 
 **Plataforma de alquiler médico y reservas multi-canal**
-*Next.js · TypeScript · Supabase · Airbnb/Booking/VRBO*
+_Next.js · TypeScript · Supabase · Airbnb/Booking/VRBO_
 Calendario interactivo de disponibilidad en tiempo real y sincronización con portales turísticos para evitar sobreventa. En producción: alquilerdeecografos.com
 
 **+8 sitios en producción con SEO técnico y GEO**
-*turismo · gastronomía · salud · GPS*
+_turismo · gastronomía · salud · GPS_
 lajuanacerrotusa.com · hotcheese.com.co · telocalizo.mx
 
 ---
@@ -107,7 +111,9 @@ lajuanacerrotusa.com · hotcheese.com.co · telocalizo.mx
 
 ## Competencias técnicas
 
-**IA, LLMs y agentes:** OpenAI API (GPT-4o, Vision, Whisper, Embeddings), Anthropic Claude, Google Gemini, ElevenLabs, TTS/STT (Microsoft y otros proveedores), LLMs locales; sistemas RAG, sistemas multi-agente, function calling / tool use, structured outputs, prompt engineering, MCP.
+**IA, LLMs:** OpenAI API (GPT, Vision, Whisper, Embeddings), Anthropic Claude, Google Gemini, ElevenLabs, TTS/STT (Microsoft y otros proveedores), LLMs locales; sistemas RAG, sistemas multi-agente, function calling / tool use, structured outputs, prompt engineering, MCP.
+
+**Agentes de código e IDEs con IA:** Claude Code, Antigravity, OpenCode, Hermes Agent, Kiro, Command Code, Gemini Spark y Orca IDE; configurados con skills, servidores MCP, plugins, rules y workflows para automatizar desarrollo, pruebas, documentación, SEO y despliegue.
 
 **Orquestación:** n8n (webhooks, sub-workflows, cron jobs), LangGraph, LangChain, Flowise, Power Automate.
 
@@ -121,7 +127,7 @@ lajuanacerrotusa.com · hotcheese.com.co · telocalizo.mx
 
 **Calidad y medición:** Playwright (pruebas E2E automatizadas vía MCP), Lighthouse/PageSpeed, Google Search Console, GA4, Google Tag Manager, Microsoft Clarity, SEO técnico y GEO.
 
-**Herramientas:** Claude Code, Cursor, GitHub Copilot, Postman.
+**Herramientas:** Cursor, GitHub Copilot, Postman.
 
 ---
 
